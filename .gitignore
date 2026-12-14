@@ -1,0 +1,8 @@
+node_modules
+dist
+public/occt
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+.claude/

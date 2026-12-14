@@ -1,0 +1,46 @@
+{
+  "name": "baltools",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "BALTools — FRC takımları için kayış hesabı, CAD stüdyosu ve CAM araçları. Powered by BALTA10213.",
+  "license": "MIT",
+  "scripts": {
+    "copy-occt": "node scripts/copy-occt.mjs",
+    "predev": "npm run copy-occt",
+    "prebuild": "npm run copy-occt",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "start": "node server.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "clipper-lib": "^6.4.2",
+    "dxf-parser": "^1.1.2",
+    "occt-import-js": "^0.0.23",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/clipper-lib": "^6.4.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SipanAkcan/BALTools"
+  }
+}
