@@ -2,7 +2,7 @@
 
 FRC takımları için atölye araçları. Powered by **BALTA10213**.
 
-**Kullan:** https://baltools-production.up.railway.app
+**Kullan:** https://baltools.baltarobotics.org
 
 - **Kayış hesabı:** HTD5 kasnaklar için merkez mesafesinden kayış uzunluğu ya da kayış uzunluğundan merkez mesafesi, animasyonlu önizleme.
 - **Stüdyo:** STL, STEP, IGES ve DXF dosyalarını tarayıcıda açma, döndürme, mesafe ve delik çapı ölçme. Dosyalar bilgisayardan çıkmaz.
