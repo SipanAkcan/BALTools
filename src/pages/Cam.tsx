@@ -188,6 +188,34 @@ export default function Cam() {
     return { holes: c('hole'), inner: c('inner'), outer: c('outer') };
   }, [ok]);
 
+  const [copied, setCopied] = useState<'' | 'ok' | 'fail'>('');
+  const copyTimer = useRef(0);
+  // satır numaraları olmadan, indirilen dosyayla birebir aynı metni kopyalar
+  const copyGcode = async (text: string) => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      // eski tarayıcılar ya da izin yoksa: gizli metin alanıyla kopyala
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+      ta.remove();
+    }
+    setCopied(ok ? 'ok' : 'fail');
+    clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied(''), ok ? 2000 : 6000);
+  };
+
   const download = () => {
     if (!ok?.gcode || !file) return;
     const blob = new Blob([ok.gcode], { type: 'text/plain' });
@@ -470,12 +498,20 @@ export default function Cam() {
                   onExclude={setExclusion}
                 />
               ) : (
-                <pre className="gcode-view">
-                  {ok.gcode
-                    .split(/\r?\n/)
-                    .map((l, i) => `${String(i + 1).padStart(5, ' ')}  ${l}`)
-                    .join('\n')}
-                </pre>
+                <>
+                  <pre className="gcode-view">
+                    {ok.gcode
+                      .split(/\r?\n/)
+                      .map((l, i) => `${String(i + 1).padStart(5, ' ')}  ${l}`)
+                      .join('\n')}
+                  </pre>
+                  <div className="gcode-actions">
+                    <button className="primary-btn" disabled={!ok.gcode} onClick={() => copyGcode(ok.gcode)}>
+                      {copied === 'ok' ? 'Kopyalandı' : 'Tüm kodu kopyala'}
+                    </button>
+                    {copied === 'fail' && <span role="alert">Kopyalanamadı. Kodu seçip ⌘C / Ctrl+C ile kopyalayın.</span>}
+                  </div>
+                </>
               )}
             </div>
 
